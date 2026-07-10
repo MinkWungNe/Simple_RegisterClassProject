@@ -44,9 +44,18 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
-        .btn-logout {
+        .user-info {
             position: absolute;
             right: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .welcome-text {
+            font-size: 0.95rem;
+            color: #4a5568;
+        }
+        .btn-logout {
             background: rgba(231, 76, 60, 0.1);
             border: 1px solid rgba(231, 76, 60, 0.3);
             color: #c0392b;
@@ -224,7 +233,10 @@
 
     <div class="header-bar">
         <h1 class="header-title">Đăng ký môn học</h1>
-        <a href="${pageContext.request.contextPath}/logout" class="btn-logout">Đăng xuất</a>
+        <div class="user-info">
+            <span class="welcome-text">Xin chào, <strong><c:out value="${user.username}"/></strong></span>
+            <a href="${pageContext.request.contextPath}/logout" class="btn-logout">Đăng xuất</a>
+        </div>
     </div>
 
     <div class="main-container">
